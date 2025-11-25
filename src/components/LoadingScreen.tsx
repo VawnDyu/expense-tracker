@@ -97,14 +97,14 @@ interface SuccessLoadingScreenProps {
     budgets?: number;
     notifications?: number;
   };
-  onComplete?: () => void;
+  // onComplete?: () => void;
 }
 
 export const SuccessLoadingScreen = ({
   isVisible,
   message = 'Import Successful!',
   stats,
-  onComplete
+  // onComplete
 }: SuccessLoadingScreenProps) => {
   return (
     <AnimatePresence>

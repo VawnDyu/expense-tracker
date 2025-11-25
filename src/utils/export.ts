@@ -136,7 +136,7 @@ export const exportCompleteReport = (
   budgetProgress: BudgetProgress[],
   notifications: BudgetNotification[]
 ): void => {
-  const date = new Date().toISOString().split('T')[0];
+  // const date = new Date().toISOString().split('T')[0];
 
   let report = '=== EXPENSE TRACKER COMPLETE REPORT ===\n';
   report += `Generated: ${new Date().toLocaleString()}\n\n`;
