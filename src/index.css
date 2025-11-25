@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   SMOOTH THEME TRANSITIONS
+   ============================================ */
+
+/* Disable horizontal scrolling */
+@layer base {
+  html {
+    overflow-x: hidden !important;
+    overflow-y: scroll;
+    /* Smooth transitions for theme changes */
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body {
+    overflow-x: hidden !important;
+    overflow-y: auto;
+    max-width: 100vw;
+    position: relative;
+    /* Smooth transitions for theme changes */
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Smooth transitions for all theme-aware properties */
+  * {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: 0.2s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Faster transitions for interactive elements */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-duration: 0.15s;
+  }
+
+  /* Preserve original animations and transforms */
+  [class*="animate-"],
+  [class*="motion-"],
+  .transition-transform,
+  .transition-all {
+    transition: all 0.3s ease !important;
+  }
+}
+
+/* View Transitions API (for modern browsers like Chrome, Edge) */
+@supports (view-transition-name: none) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Fallback animation for older browsers */
+html.theme-transitioning {
+  animation: theme-fade 0.3s ease;
+}
+
+@keyframes theme-fade {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.98;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Custom Scrollbar Styles */
+@layer utilities {
+  /* For Webkit browsers (Chrome, Safari, Edge) */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 100px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  /* Dark mode scrollbar */
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #475569;
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+  }
+
+  /* Hide horizontal scrollbar but keep functionality */
+  .hide-horizontal-scrollbar {
+    overflow-x: auto;
+    overflow-y: auto;
+  }
+
+  .hide-horizontal-scrollbar::-webkit-scrollbar-horizontal {
+    display: none;
+  }
+
+  /* For Firefox */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+
+  .dark .custom-scrollbar {
+    scrollbar-color: #475569 transparent;
+  }
+}
